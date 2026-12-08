@@ -6,7 +6,7 @@
   "type": "module",
   "dependencies": {
     "jsdom": "^25.0.1",
-    "mermaid": "^11.16.1"
+    "mermaid": "^12.4.1"
   },
   "overrides": {
     "dompurify": "3.4.15"
