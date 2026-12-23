@@ -18,7 +18,7 @@ permissions:
 jobs:
   package:
     name: Package ${{ matrix.artifact }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     strategy:
       fail-fast: false
@@ -176,7 +176,7 @@ jobs:
   prover-checksums:
     name: Package prover checksums
     needs: smoke-prover
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     steps:
       - name: Download packaged prover archives
