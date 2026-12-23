@@ -23,7 +23,7 @@ jobs:
     # breaks the ruleset entry that gates merges on this job.
     name: OpenShell / Maintainer Approval
     if: github.repository_owner == 'NVIDIA'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     steps:
       # Check out the default branch, never the pull request head. Both the

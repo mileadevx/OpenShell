@@ -262,7 +262,7 @@ jobs:
       - feature-specific-integration
       - docker-e2e
       - vm-e2e
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       contents: read
@@ -743,7 +743,7 @@ jobs:
   release-helm:
     name: Release Helm Chart (OCI)
     needs: [compute-versions, release, tag-ghcr-release]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 10
     permissions:
       packages: write
@@ -767,7 +767,7 @@ jobs:
       && needs.qualification-result.result == 'success'
       && needs.qualification-result.outputs.current-profile-passed == 'true'
     needs: [compute-versions, qualification-result, release]
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 5
     permissions:
       actions: read
@@ -804,7 +804,7 @@ jobs:
     name: Notify Prerelease Failure
     needs: [release-helm, publish-qualification]
     if: failure() && contains(inputs.tag || github.ref_name, '-pre.')
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 2
     permissions: {}
     steps:
